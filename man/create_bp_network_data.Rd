@@ -7,8 +7,8 @@
 create_bp_network_data(
   data_pat,
   db,
-  site = c("UCDavis", "UCSD", "UCLA")[2],
-  include_med_students = FALSE,
+  site = c("ucdavis", "ucsd")[1],
+  note_types_to_include,
   verbose = TRUE
 )
 }
@@ -17,8 +17,6 @@ create_bp_network_data(
 
 \item{site}{Which site should we pull data for?  Should be
 a character, namely one of "UCDavis", "UCSD", or "UCLA".}
-
-\item{include_med_students}{if FALSE, med students' events are not kept.}
 
 \item{verbose}{logical.}
 
