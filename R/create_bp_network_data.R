@@ -185,7 +185,8 @@ create_bp_network_data = function(data_pat,
     select(-PAT_OBFUS_ID) |> 
     mutate(type = "hcp",
            date_start = as_date(date_start),
-           date_end = as_date(date_end))
+           date_end = as_date(date_end),
+           name = as.character(name))
   
   
   ## Create node_df for the notes
@@ -195,7 +196,8 @@ create_bp_network_data = function(data_pat,
     summarize(earliest_appearance =
                 min(date_time)) |>
     rename(name = NEW_DATA_OBFUS_ID) |>
-    mutate(type = "note")
+    mutate(type = "note",
+           name = as.character(name))
     
 
   ## Now combine the notes and hcps
@@ -226,7 +228,9 @@ create_bp_network_data = function(data_pat,
            EVENT_ACTION,
            date_time) |>
     rename(from = ACCESS_USER_OBFUS_ID,
-           to = NEW_DATA_OBFUS_ID)
+           to = NEW_DATA_OBFUS_ID) |>
+    mutate(from = as.character(from),
+           to = as.character(to))
   
   ## Get edges which are views
   edge_df =
@@ -239,7 +243,9 @@ create_bp_network_data = function(data_pat,
                EVENT_ACTION,
                date_time) |>
         rename(from = NEW_DATA_OBFUS_ID,
-               to = ACCESS_USER_OBFUS_ID)
+               to = ACCESS_USER_OBFUS_ID) |>
+        mutate(from = as.character(from),
+               to = as.character(to))
     )
   
 
