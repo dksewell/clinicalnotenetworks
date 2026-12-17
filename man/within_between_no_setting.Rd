@@ -7,8 +7,8 @@
 within_between_no_setting(
   id_pat,
   db,
-  bp_path = "/Shared/ehr_networks/R01-SMART_cancer_care/patient_networks/ucsd/bipartite/",
-  site = "UCSD",
+  bp_path,
+  site = "ucsd",
   lookback = 4,
   showProgress = TRUE,
   date_start,
@@ -20,7 +20,8 @@ within_between_no_setting(
 
 \item{db}{smart_cancer_care.db connection}
 
-\item{bp_path}{character path to objects from create_bp_network_data()}
+\item{bp_path}{character path to \code{id_pat}'s bipartite network object
+from create_bp_network_data()}
 
 \item{site}{character}
 

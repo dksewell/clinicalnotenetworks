@@ -21,7 +21,8 @@
 #' 
 #' @param id_pat character PAT_OBFUS_ID
 #' @param db smart_cancer_care.db connection
-#' @param bp_path character path to objects from create_bp_network_data()
+#' @param bp_path character path to `id_pat`'s bipartite network object 
+#' from create_bp_network_data()
 #' @param site character
 #' @param lookback positive integer.  Number of weeks to look back prior to 
 #' study entry date
@@ -39,8 +40,8 @@
 
 within_between = function(id_pat,
                           db,
-                          bp_path = "/Shared/ehr_networks/R01-SMART_cancer_care/patient_networks/ucsd/bipartite/",
-                          site = "UCSD",
+                          bp_path,
+                          site = "ucsd",
                           lookback = 4,
                           showProgress = TRUE,
                           date_start,
@@ -107,10 +108,7 @@ within_between = function(id_pat,
   
   ## Read in bipartite data
   data_bipartite = 
-    readRDS(paste0(bp_path,
-                   "bp_data-",
-                   id_pat,
-                   ".RDS")) |> 
+    readRDS(bp_path) |> 
     ### Filter out nodes we don't intend to keep
     activate(nodes) |>
     filter( (type == "note") |
@@ -193,7 +191,10 @@ within_between = function(id_pat,
   
   
   ## get unique MTS groups
-  utils::data(mts,package = "clinicalnotenetworks")
+  mts =
+    db |>
+    dbReadTable(paste0("mts_lookup_",site))
+  # utils::data(mts,package = "clinicalnotenetworks")
   unique_mts = 
     unique(mts$mts) |> 
     setdiff("Exclude")
