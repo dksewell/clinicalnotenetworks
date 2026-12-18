@@ -58,7 +58,9 @@ within_between_no_setting = function(id_pat,
     collect() |> 
     mutate(date_start = as_date(date_start),
            date_end = as_date(date_end)) |> 
-    mutate(date_interval = interval(date_start,date_end))
+    mutate(date_interval = interval(date_start,date_end),
+           PAT_OBFUS_ID = as.character(PAT_OBFUS_ID),
+           ACCESS_USER_OBFUS_ID = as.character(ACCESS_USER_OBFUS_ID))
   
   ## Read in mts lookup table
   data_mts = 
@@ -68,7 +70,9 @@ within_between_no_setting = function(id_pat,
     collect() |> 
     filter(mts != "Exclude",
            mts != "Medical Student",
-           mts != "Scribe")
+           mts != "Scribe") |> 
+    mutate(PAT_OBFUS_ID = as.character(PAT_OBFUS_ID),
+           ACCESS_USER_OBFUS_ID = as.character(ACCESS_USER_OBFUS_ID))
   
   
   ## Match MTS group to data_involvement
